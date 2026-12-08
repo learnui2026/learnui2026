@@ -42,3 +42,7 @@ Message: hi
 Sender: host
 Message: hello
 
+[2026-12-08T20:39:14.405Z]
+Sender: host
+Message: ok
+
