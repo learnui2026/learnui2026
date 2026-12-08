@@ -50,3 +50,7 @@ Message: Test
 Sender: Host
 Message: Hello
 
+[2026-12-08T21:22:50.571Z]
+Sender: host
+Message: message from app
+
