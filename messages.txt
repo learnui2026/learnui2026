@@ -50,3 +50,7 @@ Message: ok
 Sender: host
 Message: ok
 
+[2026-12-08T20:39:22.894Z]
+Sender: host
+Message: test done
+
