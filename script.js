@@ -87,6 +87,10 @@ function decodeBase64Utf8(
     base64
 ) {
 
+    if (!base64 || !base64.trim()) {
+        return "";
+    }
+
     const clean =
         base64.replace(
             /\n/g,
@@ -249,8 +253,9 @@ async function getMessagesFile() {
     const data =
         await response.json();
 
+    // FIXED: Check typeof data.content !== "string" so empty files ("") are allowed
     if (
-        !data.content ||
+        typeof data.content !== "string" ||
         !data.sha
     ) {
 
@@ -265,9 +270,7 @@ async function getMessagesFile() {
             data.sha,
 
         content:
-            decodeBase64Utf8(
-                data.content
-            )
+            data.content ? decodeBase64Utf8(data.content) : ""
     };
 }
 
@@ -1084,16 +1087,6 @@ function displayMessagesFromContent(
             // SENDER
             // ------------------------------------------------
 
-            /*
-             * IMPORTANT:
-             *
-             * Sender is now a SPAN instead of DIV.
-             * This keeps sender and message on the
-             * SAME LINE.
-             *
-             * No ** characters are printed.
-             */
-
             const sender =
                 document.createElement(
                     "span"
@@ -1109,12 +1102,6 @@ function displayMessagesFromContent(
             // ------------------------------------------------
             // MESSAGE
             // ------------------------------------------------
-
-            /*
-             * Message is also a SPAN.
-             * Therefore it stays on the same line
-             * as the sender.
-             */
 
             const message =
                 document.createElement(
@@ -1274,7 +1261,7 @@ function startAutoRefresh() {
     }
 
     /*
-     * Check for new messages every 5 seconds.
+     * Check for new messages every 2 seconds.
      */
 
     autoRefreshTimer =
