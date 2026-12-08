@@ -54,3 +54,7 @@ Message: Hello
 Sender: host
 Message: message from app
 
+[2026-12-08T21:24:09.029Z]
+Sender: Host
+Message: Test chrome
+
