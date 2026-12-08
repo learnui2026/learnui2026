@@ -1,6 +1,0 @@
-hello
-
-[2026-12-08T20:07:17.591Z]
-Sender: Host
-Message: Hello
-
