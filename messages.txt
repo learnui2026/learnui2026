@@ -2,3 +2,7 @@
 Sender: host
 Message: hi
 
+[2026-12-08T20:32:37.666Z]
+Sender: host
+Message: test cometed
+
